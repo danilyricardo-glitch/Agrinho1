@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AgroFuturo — Onde a Natureza Encontra a Inovação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:hsl(151,38%,17%);
+  --primary-rgb:26,59,43;
+  --secondary:hsl(32,65%,53%);
+  --secondary-rgb:175,111,42;
+  --bg:hsl(34,31%,94%);
+  --fg:hsl(28,31%,18%);
+  --muted:hsl(28,15%,45%);
+  --border:hsl(34,15%,85%);
+  --white:#fff;
+  --radius:1rem;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.text-center{text-align:center}
+.label{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--secondary);display:block;margin-bottom:.75rem}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--primary);line-height:1.15}
+.section-sub{font-size:1.125rem;color:var(--muted);max-width:42rem;margin:0 auto;line-height:1.7}
+.serif{font-family:'Lora',serif;font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:9999px;font-size:1rem;font-weight:600;cursor:pointer;border:none;transition:all .25s;text-decoration:none}
+.btn-primary{background:var(--secondary);color:#fff;box-shadow:0 8px 24px rgba(175,111,42,.35)}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-outline{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.btn-outline:hover{background:rgba(255,255,255,.22)}
+.mb-5{margin-bottom:1.25rem}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mt-10{margin-top:2.5rem}
+
+/* HERO */
+#hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&h=1080&q=80');background-size:cover;background-position:center}
+#hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,59,43,.72),rgba(26,59,43,.50),hsl(34,31%,94%))}
+#hero canvas{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.6;mix-blend-mode:multiply}
+.hero-inner{position:relative;z-index:2;padding:5rem 1.5rem 8rem;text-align:center;max-width:56rem;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.1rem;border-radius:9999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.875rem;font-weight:500;margin-bottom:2rem;backdrop-filter:blur(6px)}
+.hero-h1{font-size:clamp(2.6rem,7vw,5.5rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:1.5rem;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+.hero-h1 .accent{color:var(--secondary)}
+.hero-sub{font-size:clamp(1rem,2vw,1.3rem);color:rgba(255,255,255,.82);margin-bottom:3rem;line-height:1.7;max-width:36rem;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.scroll-hint{position:absolute;bottom:2rem;z-index:5;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.scroll-mouse{width:1.25rem;height:2rem;border-radius:9999px;border:2px solid rgba(255,255,255,.3);display:flex;justify-content:center;padding-top:.3rem}
+.scroll-dot{width:.25rem;height:.4rem;border-radius:9999px;background:rgba(255,255,255,.5);animation:scrollDot 1.6s infinite}
+@keyframes scrollDot{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.24s}
+
+/* PILARES */
+#sobre{padding:6rem 0;background:#fff}
+.pilares-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.pilar-card{border-radius:1.5rem;overflow:hidden;border:1px solid rgba(26,59,43,.08);background:var(--bg);transition:all .3s;cursor:default}
+.pilar-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.1);transform:translateY(-4px)}
+.pilar-img{position:relative;height:13rem;overflow:hidden}
+.pilar-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pilar-card:hover .pilar-img img{transform:scale(1.06)}
+.pilar-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,59,43,.4),transparent)}
+.pilar-icon-badge{position:absolute;bottom:1rem;left:1rem;width:3rem;height:3rem;border-radius:.75rem;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.pilar-body{padding:2rem}
+.pilar-body h3{font-size:1.4rem;font-weight:700;color:var(--primary);margin-bottom:.75rem}
+.pilar-body p{color:var(--muted);line-height:1.7}
+
+/* BIOMIMÉTICA */
+#biomimetica{padding:6rem 0;background:rgba(26,59,43,.03);position:relative}
+.bio-dots-bg{position:absolute;inset:0;opacity:.03;background-image:radial-gradient(circle,var(--primary) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.bio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.bio-card{background:#fff;border-radius:1.5rem;overflow:hidden;border:1px solid rgba(26,59,43,.08);transition:all .3s}
+.bio-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.1);transform:translateY(-4px)}
+.bio-strip{height:.5rem}
+.bio-body{padding:1.75rem}
+.bio-icon-row{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.bio-icon{width:2.75rem;height:2.75rem;border-radius:.875rem;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.bio-tag{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.bio-h3{font-size:1.05rem;font-weight:700;color:var(--primary);line-height:1.35}
+.bio-p{color:var(--muted);font-size:.875rem;line-height:1.7;margin-bottom:1.25rem}
+.bio-footer{display:flex;align-items:center;gap:.5rem;padding-top:1rem;border-top:1px solid rgba(26,59,43,.07)}
+.bio-footer span{font-size:.75rem;color:var(--secondary);font-weight:500}
+
+/* CAMPO */
+#campo{position:relative;height:420px}
+@media(min-width:768px){#campo{height:520px}}
+#campo img{width:100%;height:100%;object-fit:cover;display:block}
+.campo-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,59,43,.87),rgba(26,59,43,.6),transparent)}
+.campo-content{position:absolute;inset:0;display:flex;align-items:center}
+.campo-text{max-width:34rem;color:#fff;padding:0 1.5rem}
+.campo-text h2{font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:800;margin-bottom:1.5rem;line-height:1.2}
+.campo-text p{color:rgba(255,255,255,.8);font-size:1.05rem;margin-bottom:2rem;line-height:1.7}
+.campo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.campo-stat{border-left:2px solid var(--secondary);padding-left:1rem}
+.campo-stat .val{font-size:1.8rem;font-weight:800;color:var(--secondary)}
+.campo-stat .lbl{font-size:.8rem;color:rgba(255,255,255,.7);margin-top:.2rem}
+
+/* INOVAÇÕES */
+#inovacoes{padding:6rem 0;background:var(--bg)}
+.inov-pair{display:flex;flex-direction:column;gap:3rem;align-items:center;margin-bottom:6rem}
+.inov-pair:last-child{margin-bottom:0}
+@media(min-width:768px){.inov-pair{flex-direction:row;gap:4rem}.inov-pair.reverse{flex-direction:row-reverse}}
+.inov-img-wrap{flex:1;position:relative;border-radius:1.5rem;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.18)}
+.inov-img-wrap img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.inov-img-wrap:hover img{transform:scale(1.05)}
+.inov-badge-float{position:absolute;bottom:-1.5rem;right:1.5rem;background:var(--secondary);color:#fff;border-radius:1rem;padding:.75rem 1.5rem;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.inov-pair.reverse .inov-badge-float{right:auto;left:1.5rem}
+.inov-badge-float .val{font-size:1.75rem;font-weight:800}
+.inov-badge-float .lbl{font-size:.75rem;opacity:.85}
+.inov-text{flex:1;padding-top:2rem}
+@media(min-width:768px){.inov-text{padding-top:0}}
+.inov-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .85rem;border-radius:9999px;background:rgba(175,111,42,.1);color:var(--secondary);font-size:.8rem;font-weight:600;margin-bottom:1.5rem}
+.inov-text h3{font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:800;color:var(--primary);margin-bottom:1.25rem;line-height:1.25}
+.inov-text p{color:var(--muted);font-size:1.05rem;line-height:1.7}
+
+/* DADOS */
+#dados{padding:6rem 0;background:var(--primary);color:#fff;position:relative;overflow:hidden}
+.dados-glow{position:absolute;pointer-events:none}
+.dados-glow-1{top:-25%;left:-25%;width:50%;height:50%;border-radius:50%;background:var(--secondary);filter:blur(120px);opacity:.1}
+.dados-glow-2{top:67%;right:-25%;width:50%;height:50%;border-radius:50%;background:var(--secondary);filter:blur(150px);opacity:.1}
+#dados h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:1.5rem}
+#dados .sub{color:rgba(255,255,255,.75);font-size:1.05rem;max-width:38rem;margin:0 auto}
+.data-table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.07);border-radius:1rem;overflow:hidden;margin-top:2.5rem;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.data-table th{padding:1.1rem 1.25rem;text-align:left;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.data-table th:not(:first-child){text-align:right}
+.data-table td{padding:.9rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.8);font-size:.9rem}
+.data-table td:not(:first-child){text-align:right}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,255,255,.04)}
+.trend-badge{display:inline-flex;align-items:center;padding:.25rem .6rem;border-radius:.4rem;font-size:.75rem;font-weight:600}
+.trend-good{background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.25)}
+.trend-neutral{background:rgba(251,191,36,.18);color:#fde68a;border:1px solid rgba(251,191,36,.25)}
+
+/* QUIZ */
+#quiz{padding:6rem 0;background:var(--bg)}
+.quiz-wrap{max-width:38rem;margin:0 auto}
+.quiz-meta{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;color:rgba(26,59,43,.55);margin-bottom:.75rem}
+.quiz-progress{height:.5rem;background:rgba(26,59,43,.1);border-radius:9999px;overflow:hidden;margin-bottom:2rem}
+.quiz-bar{height:100%;background:var(--secondary);border-radius:9999px;transition:width .4s ease}
+.quiz-card{background:#fff;border-radius:1.5rem;box-shadow:0 20px 40px rgba(0,0,0,.1);padding:2.5rem}
+.quiz-qlabel{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary);margin-bottom:.75rem}
+.quiz-q{font-size:1.3rem;font-weight:700;margin-bottom:2rem;line-height:1.45}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:480px){.quiz-options{grid-template-columns:1fr}}
+.quiz-opt{padding:1.1rem;border-radius:.75rem;border:2px solid rgba(26,59,43,.1);background:rgba(26,59,43,.04);font-size:.88rem;font-weight:500;cursor:pointer;text-align:left;transition:all .25s;color:var(--fg);line-height:1.4;width:100%}
+.quiz-opt:hover:not(:disabled){border-color:var(--secondary);background:rgba(175,111,42,.06)}
+.quiz-opt:disabled{cursor:default}
+.quiz-opt.correct{background:#f0fdf4;border-color:#22c55e;color:#166534}
+.quiz-opt.wrong{background:#fef2f2;border-color:#ef4444;color:#991b1b}
+.quiz-opt.dim{background:#f9fafb;border-color:#e5e7eb;color:#9ca3af;opacity:.45}
+.quiz-fact{background:rgba(175,111,42,.06);border:1px solid rgba(175,111,42,.2);border-radius:.75rem;padding:1rem;margin-top:1.5rem;font-size:.85rem;line-height:1.6;color:var(--fg)}
+.quiz-fact strong{color:var(--secondary)}
+.quiz-result{text-align:center;padding:3rem 2rem;background:#fff;border-radius:1.5rem;box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.quiz-medal{display:inline-block;padding:.35rem 1rem;border-radius:9999px;background:rgba(175,111,42,.12);color:var(--secondary);font-size:.8rem;font-weight:700;margin-bottom:1rem}
+.quiz-result h3{font-size:1.8rem;font-weight:800;color:var(--primary);margin-bottom:.5rem}
+.score-ring-wrap{position:relative;width:7rem;height:7rem;margin:1.5rem auto}
+.score-ring-wrap svg{display:block}
+.score-ring-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.quiz-result>p{color:var(--muted);margin-bottom:2rem;max-width:28rem;margin-left:auto;margin-right:auto;line-height:1.7}
+
+/* FARM */
+#farm{padding:6rem 0;background:#fff}
+.farm-canvas-wrap{border-radius:1.5rem;overflow:hidden;border:1px solid rgba(26,59,43,.1);box-shadow:0 25px 50px rgba(0,0,0,.18);height:480px;position:relative;background:#cce4ff}
+#farm-canvas{width:100%;height:100%;display:block}
+.farm-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem;text-align:center}
+@media(min-width:640px){.farm-legend{grid-template-columns:repeat(4,1fr)}}
+.farm-legend-item{padding:.75rem 1rem;border-radius:1rem;font-size:.85rem;font-weight:600}
+.farm-leg-green{background:#dcfce7;color:#166534}
+.farm-leg-blue{background:#dbeafe;color:#1e40af}
+.farm-leg-slate{background:#f1f5f9;color:#334155}
+.farm-leg-amber{background:#fef3c7;color:#92400e}
+
+/* FINAL */
+#final{background:hsl(151,38%,11%);position:relative;overflow:hidden}
+.fp-bg{position:absolute;inset:0;pointer-events:none}
+.fp-glow-1{position:absolute;top:-8rem;left:50%;transform:translateX(-50%);width:900px;height:500px;border-radius:50%;background:radial-gradient(ellipse,hsla(32,65%,53%,.11),transparent 68%)}
+.fp-glow-2{position:absolute;bottom:0;left:-12rem;width:700px;height:500px;border-radius:50%;background:radial-gradient(ellipse,hsla(151,38%,24%,.35),transparent 65%)}
+.fp-glow-3{position:absolute;top:33%;right:-5rem;width:480px;height:380px;border-radius:50%;background:radial-gradient(ellipse,hsla(32,65%,53%,.07),transparent 65%)}
+.fp-grid-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.025}
+.stats-section{padding:6rem 1.5rem;position:relative;z-index:1}
+.fp-label{display:inline-block;padding:.35rem 1rem;border-radius:9999px;border:1px solid hsla(32,65%,53%,.35);background:hsla(32,65%,53%,.08);color:hsl(32,65%,60%);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.25rem}
+.fp-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:#fff;line-height:1.15;margin-bottom:4rem}
+.fp-title .accent{font-style:italic;font-family:'Lora',serif;color:hsl(32,65%,60%)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.stat-card{border-radius:1.25rem;padding:1.5rem;border:1px solid rgba(255,255,255,.08);background:hsla(151,38%,17%,.55);backdrop-filter:blur(12px);position:relative;overflow:hidden;transition:transform .3s}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-card-top{position:absolute;top:0;left:0;right:0;height:2px;border-radius:1.25rem 1.25rem 0 0}
+.stat-icon{width:2.5rem;height:2.5rem;border-radius:.75rem;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
+.stat-val{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1;margin-bottom:.5rem}
+.stat-lbl{font-size:.85rem;font-weight:600;margin-bottom:.4rem}
+.stat-sub{font-size:.75rem;color:rgba(255,255,255,.38);line-height:1.5}
+.manifesto-section{padding:5rem 1.5rem;position:relative;z-index:1}
+.manifesto-divider{max-width:72rem;margin:0 auto;height:1px;background:linear-gradient(to right,transparent,hsla(32,65%,53%,.3),transparent)}
+.manifesto-inner{max-width:56rem;margin:3rem auto;text-align:center}
+.quote-mark{font-size:9rem;line-height:1;font-family:'Lora',serif;font-weight:700;color:hsla(32,65%,53%,.15);margin-bottom:-3rem;display:block}
+.manifesto-line{display:block;font-family:'Lora',serif;font-weight:900;line-height:1.15}
+.ml-small{font-size:clamp(1.4rem,3vw,2.4rem);color:rgba(255,255,255,.6)}
+.ml-big{font-size:clamp(2rem,5vw,3.8rem);color:hsl(32,65%,60%)}
+.ml-big-white{font-size:clamp(2rem,5vw,3.8rem);color:#fff}
+.manifesto-attr{display:block;margin-top:2rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:hsla(32,65%,53%,.55)}
+.pledges-section{padding:4rem 1.5rem 6rem;position:relative;z-index:1}
+.pledges-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:3rem}
+.pledge-card{border-radius:1.25rem;padding:1.75rem;border:1px solid;transition:transform .3s}
+.pledge-card:hover{transform:scale(1.02)}
+.pledge-emoji{font-size:2.5rem;margin-bottom:1.25rem;display:block}
+.pledge-num{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.75rem;display:block}
+.pledge-h4{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.75rem}
+.pledge-p{font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.5)}
+.newsletter-section{padding:0 1.5rem 6rem;position:relative;z-index:1}
+.nl-card{max-width:44rem;margin:0 auto;border-radius:1.5rem;padding:3.5rem;text-align:center;border:1px solid hsla(32,65%,53%,.22);background:hsla(151,38%,14%,.8);backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.nl-top-glow{position:absolute;inset:0;border-radius:1.5rem;background:radial-gradient(ellipse at 50% 0%,hsla(32,65%,53%,.14),transparent 60%);pointer-events:none}
+.nl-icon{width:4rem;height:4rem;border-radius:50%;background:hsl(32,65%,53%);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1.5rem}
+.nl-h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:#fff;margin-bottom:1rem;line-height:1.3}
+.nl-h2 .accent{font-style:italic;font-family:'Lora',serif;color:hsl(32,65%,60%)}
+.nl-p{color:rgba(255,255,255,.5);margin-bottom:2.5rem;font-size:1rem;line-height:1.7}
+.nl-form{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+.nl-input{flex:1;min-width:200px;padding:.9rem 1.25rem;border-radius:.75rem;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-size:.95rem;outline:none;transition:border-color .2s}
+.nl-input::placeholder{color:rgba(255,255,255,.35)}
+.nl-input:focus{border-color:hsl(32,65%,53%)}
+.nl-btn{padding:.9rem 1.75rem;border-radius:.75rem;background:hsl(32,65%,53%);color:#fff;font-weight:600;cursor:pointer;border:none;font-size:.95rem;white-space:nowrap;transition:all .2s}
+.nl-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.nl-note{font-size:.75rem;color:rgba(255,255,255,.22);margin-top:1.5rem}
+.nl-success{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 2rem;border-radius:1rem;background:hsla(32,65%,53%,.15);border:1px solid hsla(32,65%,53%,.3);color:hsl(32,65%,65%);font-size:1.05rem;font-weight:600;animation:scaleIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.07)}
+.footer-main{max-width:72rem;margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:1fr;gap:3rem}
+@media(min-width:640px){.footer-main{grid-template-columns:2fr 1fr 1fr;gap:2rem}}
+.footer-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:1.25rem}
+.footer-logo-icon{width:2.25rem;height:2.25rem;border-radius:.75rem;background:hsl(32,65%,53%);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.footer-logo-name{font-size:1.2rem;font-weight:900;color:#fff;letter-spacing:-.02em}
+.footer-tagline{font-size:.875rem;color:rgba(255,255,255,.38);line-height:1.7;max-width:18rem;margin-bottom:1.75rem}
+.footer-socials{display:flex;gap:.75rem}
+.social-btn{width:2.25rem;height:2.25rem;border-radius:.5rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;transition:all .2s}
+.social-btn:hover{background:hsla(32,65%,53%,.14);border-color:hsla(32,65%,53%,.3)}
+.footer-col h4{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:1.25rem}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.75rem}
+.footer-col a{font-size:.875rem;color:rgba(255,255,255,.38);transition:color .2s}
+.footer-col a:hover{color:hsl(32,65%,60%)}
+.footer-bottom{max-width:72rem;margin:0 auto;padding:1.25rem 1.5rem;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.footer-copy{font-size:.75rem;color:rgba(255,255,255,.22)}
+.footer-right{display:flex;align-items:center;gap:1.25rem}
+.footer-made{font-size:.75rem;color:rgba(255,255,255,.18)}
+.back-top{width:2rem;height:2rem;border-radius:.5rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s}
+.back-top:hover{background:hsla(32,65%,53%,.14);color:hsl(32,65%,60%)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <div id="hero-overlay"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">🌱 O futuro é agora</div>function setup() {
+2
+  createCanvas(400, 400);
+3
+}
+4
+​
+5
+function draw() {
+6
+  background(220);
+7
+}
+    <h1 class="hero-h1">Onde a <span class="serif accent">Natureza</span><br>Encontra a Inovação</h1>
+    <p class="hero-sub">A agricultura sustentável não é apenas uma escolha. É a única forma de garantir que o amanhã seja tão fértil quanto o hoje.</p>
+    <div class="hero-btns">
+      <a href="#sobre" class="btn btn-primary">Explore o Futuro →</a>
+      <a href="#quiz" class="btn btn-outline">Fazer o Quiz</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Role para baixo</span>
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+function setup() {
+2
+  createCanvas(400, 400);
+3
+}
+4
+​
+5
+function draw() {
+6
+  background(220);
+7
+}
+<!-- PILARES -->
+<section id="sobre">
+  <div class="container">
+    <div class="text-center mb-16 reveal">
+      <span class="label">Nossos Pilares</span>
+      <h2 class="section-title mb-5">O Agro do Futuro</h2>
+      <p class="section-sub">Equilíbrio perfeito entre produção e preservação. O campo se reinventa com dados, respeito ao solo e inteligência climática.</p>
+    </div>
+    <div class="pilares-grid">
+      <div class="pilar-card reveal">
+        <div class="pilar-img"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&h=400&q=80" alt="Solo fértil" loading="lazy"/><div class="pilar-img-overlay"></div><div class="pilar-icon-badge">🌿</div></div>
+        <div class="pilar-body"><h3>Regeneração</h3><p>Práticas que não apenas preservam, mas recuperam a saúde do solo, aumentando a biodiversidade e a resiliência dos ecossistemas agrícolas.</p></div>
+      </div>
+      <div class="pilar-card reveal reveal-d1">
+        <div class="pilar-img"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&h=400&q=80" alt="Painéis solares" loading="lazy"/><div class="pilar-img-overlay"></div><div class="pilar-icon-badge">☀️</div></div>
+        <div class="pilar-body"><h3>Energia Limpa</h3><p>Fazendas movidas a energia solar reduzem a pegada de carbono e otimizam custos operacionais, gerando excedentes para a rede elétrica.</p></div>
+      </div>
+      <div class="pilar-card reveal reveal-d2">
+        <div class="pilar-img"><img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&h=400&q=80" alt="Irrigação" loading="lazy"/><div class="pilar-img-overlay"></div><div class="pilar-icon-badge">💧</div></div>
+        <div class="pilar-body"><h3>Água Inteligente</h3><p>Sistemas de irrigação de precisão baseados em IoT garantem cada gota onde a planta realmente precisa, economizando até 50% da água.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIOMIMÉTICA -->
+<section id="biomimetica">
+  <div class="bio-dots-bg"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="text-center mb-16 reveal">
+      <span class="label">Biomimética &amp; Inspiração Natural</span>
+      <h2 class="section-title mb-5">Quando a Natureza Ensina a Inovar</h2>
+      <p class="section-sub">Os maiores avanços da agricultura moderna não vieram de laboratórios — vieram de observar como a natureza já resolveu os mesmos problemas há milhões de anos.</p>
+    </div>
+    <div class="bio-grid">
+      <div class="bio-card reveal"><div class="bio-strip" style="background:linear-gradient(to right,#10b981,#0d9488)"></div><div class="bio-body"><div class="bio-icon-row"><div class="bio-icon" style="background:linear-gradient(135deg,#10b981,#0d9488)">🍄</div><div><div class="bio-tag">Redes Fúngicas</div><div class="bio-h3">A Internet da Floresta</div></div></div><p class="bio-p">As micorrizas — fungos simbióticos nas raízes — formam redes subterrâneas que transferem nutrientes e sinais de alerta entre plantas. Agricultores replicam esse princípio inoculando fungos benéficos no solo, reduzindo adubação química em até 30%.</p><div class="bio-footer">🌿 <span>Inspirado em: florestas temperadas e tropicais</span></div></div></div>
+      <div class="bio-card reveal reveal-d1"><div class="bio-strip" style="background:linear-gradient(to right,#f59e0b,#ea580c)"></div><div class="bio-body"><div class="bio-icon-row"><div class="bio-icon" style="background:linear-gradient(135deg,#f59e0b,#ea580c)">🐞</div><div><div class="bio-tag">Controle Biológico</div><div class="bio-h3">Predadores no Lugar de Veneno</div></div></div><p class="bio-p">Joaninhas, vespinhas parasitoides e percevejos predadores são usados comercialmente para combater pulgões e lagartas. O Brasil é líder mundial em controle biológico, com mais de 15 milhões de hectares tratados sem inseticida químico.</p><div class="bio-footer">🌿 <span>Inspirado em: cadeias alimentares naturais</span></div></div></div>
+      <div class="bio-card reveal reveal-d2"><div class="bio-strip" style="background:linear-gradient(to right,#8b5cf6,#7c3aed)"></div><div class="bio-body"><div class="bio-icon-row"><div class="bio-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">🌸</div><div><div class="bio-tag">Polinização</div><div class="bio-h3">Abelhas como Parceiras</div></div></div><p class="bio-p">A criação planejada de abelhas nativas nas bordas de lavouras aumenta a produtividade de frutas e hortaliças em 20 a 40%. Agricultores de café no Cerrado relatam produção 30% maior com corredores florais.</p><div class="bio-footer">🌿 <span>Inspirado em: ecossistemas de savana e mata</span></div></div></div>
+      <div class="bio-card reveal"><div class="bio-strip" style="background:linear-gradient(to right,#3b82f6,#06b6d4)"></div><div class="bio-body"><div class="bio-icon-row"><div class="bio-icon" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">🐟</div><div><div class="bio-tag">Aquaponia</div><div class="bio-h3">Ciclo Fechado dos Peixes e Plantas</div></div></div><p class="bio-p">Na natureza, peixes fertilizam algas e plantas aquáticas, que purificam a água. A aquaponia replica esse ciclo: os dejetos dos peixes alimentam vegetais hidropônicos; as plantas filtram a água de volta ao tanque.</p><div class="bio-footer">🌿 <span>Inspirado em: ecossistemas de várzeas e lagos</span></div></div></div>
+      <div class="bio-card reveal reveal-d1"><div class="bio-strip" style="background:linear-gradient(to right,#84cc16,#22c55e)"></div><div class="bio-body"><div class="bio-icon-row"><div class="bio-icon" style="background:linear-gradient(135deg,#84cc16,#22c55e)">🌬️</div><div><div class="bio-tag">Ventilação Natural</div><div class="bio-h3">Estufas Inspiradas em Cupinzeiros</div></div></div><p class="bio-p">Os cupins constroem torres com ventilação passiva que mantém temperatura constante mesmo sob calor extremo. Estufas modernas copiaram essa arquitetura, reduzindo consumo de energia em até 90%.</p><div class="bio-footer">🌿 <span>Inspirado em: termiteiros da savana africana</span></div></div></div>
+      <div class="bio-card reveal reveal-d2"><div class="bio-strip" style="background:linear-gradient(to right,#f43f5e,#ec4899)"></div><div class="function setup() {
+2
+  createCanvas(400, 400);
+3
+}
+4
+​
+5
+function draw() {
+6
+  background(220);
+7
+}bio-body"><div class="bio-icon-row"><div class="bio-icon" style="background:linear-gradient(135deg,#f43f5e,#ec4899)">🧬</div><div><div class="bio-tag">Resistência Natural</div><div class="bio-h3">Plantas que Curam o Próprio Solo</div></div></div><p class="bio-p">Certas leguminosas hospedam bactérias fixadoras de nitrogênio nas raízes, dispensando adubação nitrogenada. Quando incorporadas ao solo, ainda liberam substâncias que suprimem nematoides.</p><div class="bio-footer">🌿 <span>Inspirado em: ecossistemas de pradaria e caatinga</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPO LARGO -->
+<section id="campo">
+  <img src="https://images.unsplash.com/photo-1500937386664-43d2190d1a2f?auto=format&fit=crop&w=1200&h=600&q=80" alt="Campo" loading="lazy"/>
+  <div class="campo-overlay"></div>
+  <div class="campo-content">
+    <div class="campo-text reveal">
+      <h2>O Brasil lidera a revolução agrícola sustentável</h2>
+      <p>Com 27% do PIB nacional e tecnologia de ponta, o agronegócio brasileiro prova que produzir muito e preservar não são objetivos opostos.</p>
+      <div class="campo-stats">
+        <div class="campo-stat"><div class="val">27%</div><div class="lbl">do PIB nacional</div></div>
+        <div class="campo-stat"><div class="val">138Mt</div><div class="lbl">produção orgânica</div></div>
+        <div class="campo-stat"><div class="val">52%</div><div class="lbl">usam tecnologia</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INOVAÇÕES -->
+<section id="inovacoes">
+  <div class="container">
+    <div class="text-center mb-16 reveal">
+      <span class="label">Inovações em destaque</span>
+      <h2 class="section-title">Tecnologia no Campo</h2>
+    </div>
+    <div class="inov-pair reveal">
+      <div class="inov-img-wrap"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&h=400&q=80" alt="Colheita orgânica" loading="lazy"/><div class="inov-badge-float"><div class="val">+58%</div><div class="lbl">crescimento global</div></div></div>
+      <div class="inov-text"><div class="inov-pill">🌾 Produção Orgânica</div><h3>Da terra ao prato sem compromissos</h3><p>A agricultura orgânica mundial cresceu de 87 para 138 milhões de toneladas em apenas 8 anos. Consumidores exigem rastreabilidade — e os produtores respondem com certificação e transparência em cada etapa da cadeia.</p></div>
+    </div>
+    <div class="inov-pair reverse reveal">
+      <div class="inov-img-wrap"><img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&h=400&q=80" alt="Drone agrícola" loading="lazy"/><div class="inov-badge-float"><div class="val">52%</div><div class="lbl">adotam tecnologia</div></div></div>
+      <div class="inov-text"><div class="inov-pill">🌐 Agro Digital</div><h3>Drones, IA e sensores a serviço do solo</h3><p>Mais de 52% dos agricultores já usam alguma forma de tecnologia digital — de sensores de umidade a análise de imagens por satélite. O resultado é menos insumo, mais precisão e colheitas mais previsíveis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DADOS -->
+<section id="dados">
+  <div class="dados-glow dados-glow-1"></div>
+  <div class="dados-glow dados-glow-2"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="text-center mb-12 reveal">
+      <h2>Dados que Importam</h2>
+      <p class="sub" style="margin-top:1.25rem">O futuro não é feito apenas de promessas, mas de resultados mensuráveis. Acompanhe a evolução do campo.</p>
+    </div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr><th>Indicador</th><th>2015</th><th>2020</th><th>2023</th><th>Tendência</th></tr></thead>
+        <tbody>
+          <tr><td>Área irrigada (Mha)</td><td>290</td><td>310</td><td>325</td><td><span class="trend-badge trend-neutral">↑</span></td></tr>
+          <tr><td>Emissões CO₂ agro (Gt)</td><td>5.8</td><td>5.3</td><td>4.9</td><td><span class="trend-badge trend-good">↓</span></td></tr>
+          <tr><td>Uso de defensivos sustentáveis (%)</td><td>18</td><td>29</td><td>41</td><td><span class="trend-badge trend-good">↑</span></td></tr>
+          <tr><td>Agricultores usando tecnologia (%)</td><td>22</td><td>35</td><td>52</td><td><span class="trend-badge trend-good">↑</span></td></tr>
+          <tr><td>Cobertura florestal preservada (%)</td><td>54</td><td>57</td><td>60</td><td><span class="trend-badge trend-good">↑</span></td></tr>
+          <tr><td>Produção orgânica mundial (Mt)</td><td>87</td><td>112</td><td>138</td><td><span class="trend-badge trend-good">↑</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <div class="text-center mb-16 reveal">
+      <span class="label">Teste seu conhecimento</span>
+      <h2 class="section-title mb-5">Quiz Agro</h2>
+      <p class="section-sub">O quanto você sabe sobre as práticas que estão moldando o futuro da nossa alimentação?</p>
+    </div>
+    <div class="quiz-wrap" id="quiz-container"></div>
+  </div>
+</section>
+
+<!-- FAZENDA 3D -->
+<section id="farm">
+  <div class="container">
+    <div class="text-center mb-12 reveal">
+      <span class="label">Visualização Interativa</span>
+      <h2 class="section-title mb-5">A Fazenda do Futuro em 3D</h2>
+      <p class="section-sub">Uma fazenda sustentável integrada — lavoura inteligente, painéis solares, silos, rede de raízes subterrânea e drone de monitoramento. Tudo ao vivo.</p>
+    </div>
+    <div class="farm-canvas-wrap reveal"><canvas id="farm-canvas"></canvas></div>
+    <div class="farm-legend mt-10">
+      <div class="farm-legend-item farm-leg-green">Lavoura em fileiras</div>
+      <div class="farm-legend-item farm-leg-blue">Painéis solares</div>
+      <div class="farm-legend-item farm-leg-slate">Drone de monitoramento</div>
+      <div class="farm-legend-item farm-leg-amber">Rede de raízes (solo)</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div id="final">
+  <div class="fp-bg">
+    <div class="fp-glow-1"></div><div class="fp-glow-2"></div><div class="fp-glow-3"></div>
+    <svg class="fp-grid-svg"><defs><pattern id="fpg" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="hsl(32,65%,53%)"/></pattern></defs><rect width="100%" height="100%" fill="url(#fpg)"/></svg>
+  </div>
+  <div class="stats-section">
+    <div class="container">
+      <div class="text-center"><div class="fp-label">Impacto Real</div><h2 class="fp-title">Números que <span class="accent">mudam o mundo</span></h2></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-top" style="background:hsl(151,55%,42%)"></div><div class="stat-icon" style="background:hsla(151,55%,35%,.25)">🌍</div><div class="stat-val" style="color:#fff"><span data-counter="9.7" data-suffix=" bi" data-decimals="1">9,7 bi</span></div><div class="stat-lbl" style="color:hsl(151,55%,62%)">pessoas a alimentar até 2050</div><div class="stat-sub">A demanda global por alimentos cresce continuamente</div></div>
+        <div class="stat-card"><div class="stat-card-top" style="background:hsl(32,65%,53%)"></div><div class="stat-icon" style="background:hsla(32,65%,53%,.18)">🌿</div><div class="stat-val" style="color:hsl(32,65%,75%)"><span data-counter="70" data-suffix="%" data-decimals="0">70%</span></div><div class="stat-lbl" style="color:hsl(32,65%,65%)">redução de pesticidas é viável</div><div class="stat-sub">Com biocontrole e manejo integrado de pragas</div></div>
+        <div class="stat-card"><div class="stat-card-top" style="background:hsl(151,55%,42%)"></div><div class="stat-icon" style="background:hsla(151,55%,35%,.25)">📈</div><div class="stat-val" style="color:#fff"><span data-counter="8.2" data-suffix=" t" data-decimals="1">8,2 t</span></div><div class="stat-lbl" style="color:hsl(151,55%,62%)">CO₂ capturado por ha/ano</div><div class="stat-sub">Em sistemas agroflorestais bem manejados</div></div>
+        <div class="stat-card"><div class="stat-card-top" style="background:hsl(32,65%,53%)"></div><div class="stat-icon" style="background:hsla(32,65%,53%,.18)">🌾</div><div class="stat-val" style="color:hsl(32,65%,75%)"><span data-counter="850" data-suffix=" bi" data-prefix="R$ " data-decimals="0">R$ 850 bi</span></div><div class="stat-lbl" style="color:hsl(32,65%,65%)">potencial do agro sustentável</div><div class="stat-sub">Mercado brasileiro projetado para 2030</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="manifesto-section">
+    <div class="manifesto-divider"></div>
+    <div class="manifesto-inner">
+      <span class="quote-mark">"</span>
+      <span class="manifesto-line ml-small">A terra não é herança</span>
+      <span class="manifesto-line ml-small">dos nossos antepassados.</span>
+      <span class="manifesto-line ml-big">É emprestada dos</span>
+      <span class="manifesto-line ml-big-white">nossos filhos.</span>
+      <span class="manifesto-attr">— Provérbio Indígena Norte-Americano</span>
+    </div>
+    <div class="manifesto-divider"></div>
+  </div>
+  <div class="pledges-section">
+    <div class="container">
+      <div class="text-center"><h3 style="font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:#fff;margin-bottom:1rem">Nossos Compromissos</h3><p style="color:rgba(255,255,255,.45);font-size:1rem;max-width:36rem;margin:0 auto;line-height:1.7">Cada prática que ensinamos, cada dado que compartilhamos — tudo em nome de um campo mais justo e vivo.</p></div>
+      <div class="pledges-grid">
+        <div class="pledge-card" style="background:hsla(151,38%,20%,.5);border-color:hsla(151,55%,40%,.22)"><span class="pledge-emoji">🌱</span><span class="pledge-num" style="color:hsl(151,55%,60%)">Compromisso 01</span><h4 class="pledge-h4">Zero Desperdício</h4><p_This response is too long to display in full._ class="pledge-p">Sistemas circulares onde cada resíduo vira recurso — do bagaço ao biogás, da palha ao adubo.</p_This></div>
+        <div class="pledge-card" style="background:hsla(32,65%,53%,.1);border-color:hsla(32,65%,53%,.28)"><span class="pledge-emoji">💧</span><span class="pledge-num" style="color:hsl(32,65%,62%)">Compromisso 02</span><h4 class="pledge-h4">Água como Direito</h4><p class="pledge-p">Irrigação de precisão que usa 48% menos água, protegendo nascentes e rios para as próximas gerações.</p></div>
+        <div class="pledge-card" style="background:hsla(151,38%,20%,.5);border-color:hsla(151,55%,40%,.22)"><span class="pledge-emoji">🧬</span><span class="pledge-num" style="color:hsl(151,55%,60%)">Compromisso 03</span><h4 class="pledge-h4">Biodiversidade Ativa</h4><p class="pledge-p">Corredores ecológicos e policulturas — porque um campo diverso é um campo resiliente e produtivo.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="newsletter-section">
+    <div class="nl-card"><div class="nl-top-glow"></div><div class="nl-icon">✉️</div><h2 class="nl-h2">Semeie o Futuro<br><span class="accent">Conosco</span></h2><p class="nl-p">Receba in **...**
